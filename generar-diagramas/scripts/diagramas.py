@@ -1087,9 +1087,10 @@ class _Drawio:
     def secuencia(s):
         q = s.l.sem; x, vida, an = q["x"], {}, q["an"]; barras = []
         for a, y, b, y2, k, gu in q["marcos"]:
-            s.celda(k, f"shape=umlFrame;whiteSpace=nowrap;width={ancho(k, 12, True)+22:.0f};height=20;fillColor=#F1F5F9;swimlaneFillColor=none;strokeColor={LINEA};strokeWidth=1.5;container=0;align=left;verticalAlign=top;spacing=0;spacingLeft=8;spacingTop=-3;pointerEvents=0;" + s.letra(12, True), (a, y, b-a, y2-y))
+            marco = s.celda(k, f"shape=umlFrame;whiteSpace=nowrap;width={ancho(k, 12, True)+22:.0f};height=20;fillColor=#F1F5F9;swimlaneFillColor=none;strokeColor={LINEA};strokeWidth=1.5;container=0;align=left;verticalAlign=top;spacing=0;spacingLeft=8;spacingTop=-3;pointerEvents=0;" + s.letra(12, True), (a, y, b-a, y2-y))
             for i, (g, yy) in enumerate(gu):
-                if i: s.linea([(a, yy), (b, yy)], dash="8 5", sw=1.5)
+                if i: s.linea([(a, yy), (b, yy)], dash="8 5", sw=1.5, padre=marco)
+                if g: s.texto(dict(t=f"[{g}]", x=a + (11 if i else ancho(k, 12, True) + 31), y=yy+15, fs=12, anc="start", b=False, i=False, u=False, c=TINTA), marco, True)
         for k, f, t in q["p"]:
             y = q["ini"][k]; fin = q["fin"][k]; w, h = (an[k], 40) if f == "linea_vida" else F[f][:2]; pa = DX_VIDA.get(f); caja = (x[k]-w/2, y-40, w, fin-y+40) if f == "linea_vida" else (x[k]-w/2, y-20-h, w, fin-y+20+h)
             com = f"shape=umlLifeline;perimeter=lifelinePerimeter;container=1;collapsible=0;recursiveResize=0;dropTarget=0;outlineConnect=0;fillColor=#ffffff;strokeColor={LINEA};strokeWidth=1.5;align=center;"
@@ -1111,9 +1112,6 @@ class _Drawio:
         for k, y in q["fines"]: s.celda("", f"shape=umlDestroy;html=1;strokeColor={LINEA};strokeWidth=2;", (x[k]-9, y-9, 18, 18), vida[k])
         for x1, y, w, h, t in q["notas"]: s.celda(html.escape(t), f"shape=note;size=12;whiteSpace=wrap;fillColor=#FEF3C7;strokeColor={LINEA};align=left;verticalAlign=middle;spacing=0;spacingLeft=9;spacingRight=6;" + s.letra(12), (x1, y, w, h))
         for x1, y, w, h, t in q["refs"]: g = s.celda("ref", f"shape=umlFrame;width=36;height=20;fillColor=#F1F5F9;swimlaneFillColor=#ffffff;strokeColor={LINEA};strokeWidth=1.5;align=left;verticalAlign=top;spacing=0;spacingLeft=8;spacingTop=-2;" + s.letra(11, True), (x1, y, w, h)); s.texto(dict(t=t, x=x1+w/2, y=y+33, fs=12, anc="middle", b=False, i=False, u=False, c=TINTA), g)
-        for a, y, b, y2, k, gu in q["marcos"]:
-            for i, (g, yy) in enumerate(gu):
-                if g: s.texto(dict(t=f"[{g}]", x=a + (11 if i else ancho(k, 12, True) + 31), y=yy+15, fs=12, anc="start", b=False, i=False, u=False, c=TINTA), fondo=True)
     def xml(s):
         l = s.l; s.pos["1"] = (*l._org, 0, 0); s.cabecera()
         if isinstance(l, Diagrama): s.grafo()
