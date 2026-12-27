@@ -9,4 +9,4 @@ d.nodo("r", "clase", 0, 1, "r1: Rol", instancia=True, atributos=["nombre = \"Ana
 d.flecha("u", "s", tipo="linea")
 d.flecha("u", "r", tipo="linea")
 
-d.guardar("14-objetos.svg")
+d.guardar("14-objetos.svg", drawio=True)

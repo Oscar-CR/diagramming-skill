@@ -10,4 +10,4 @@ d.flecha("u", "p", "credenciales")
 d.flecha("p", "u", "resultado de acceso")
 d.flecha("p", "a", "aviso de bloqueo")
 
-d.guardar("24-dfd-contexto.svg")
+d.guardar("24-dfd-contexto.svg", drawio=True)

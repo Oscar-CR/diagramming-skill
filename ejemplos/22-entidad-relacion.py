@@ -24,4 +24,4 @@ d.flecha("u", "i", "genera", "er_no_identificante", c1="1", c2="0..*")
 d.flecha("u", "x", "tiene", "er", c1="1", c2="1..*")
 d.flecha("r", "x", "se asigna en", "er", c1="1", c2="0..*")
 
-d.guardar("22-entidad-relacion.svg")
+d.guardar("22-entidad-relacion.svg", drawio=True)

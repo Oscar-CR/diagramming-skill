@@ -25,4 +25,4 @@ d.flecha("w", "f")
 d.flecha("o", "e", "No")
 d.flecha("e", "c")
 
-d.guardar("02-flujo-carriles.svg")
+d.guardar("02-flujo-carriles.svg", drawio=True)

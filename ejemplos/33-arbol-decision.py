@@ -19,4 +19,4 @@ d.flecha("b", "r4", "Sin incidente 75 %", "linea", recta=True)
 
 d.leyenda(("arbol_decision", "Decisión", {"color": "ambar"}), ("arbol_azar", "Azar", {"color": "azul"}), ("arbol_resultado", "Resultado"))
 
-d.guardar("33-arbol-decision.svg")
+d.guardar("33-arbol-decision.svg", drawio=True)

@@ -1,4 +1,4 @@
-"""Regenera los ejemplos del motor (SVG y PNG) en esta carpeta.
+"""Regenera los ejemplos del motor (SVG, PNG y draw.io) en esta carpeta.
 
     python ejemplos/generar.py            todos
     python ejemplos/generar.py 03-bpmn    solo los indicados

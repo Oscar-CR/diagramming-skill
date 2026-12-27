@@ -32,4 +32,4 @@ d = Secuencia("Secuencia: Login por correo y contraseña", [
     ("fin",),
 ], "UML 2.5.1", True)
 
-d.guardar("09-secuencia.svg")
+d.guardar("09-secuencia.svg", drawio=True)

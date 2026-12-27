@@ -43,4 +43,4 @@ d.nodo("res", "tabla", 2.5, 3, "Resumen", columnas=[
     ("7", "Total", "12.9 s"),
 ])
 
-d.guardar("04-asme.svg")
+d.guardar("04-asme.svg", drawio=True)

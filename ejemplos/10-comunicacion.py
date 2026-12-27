@@ -13,4 +13,4 @@ d.flecha("f", "m", "1.1: iniciar()", "navegable", recta=True)
 d.flecha("m", "a", "1.1.1: autenticar()", "navegable", recta=True)
 d.flecha("a", "r", "1.1.1.1: buscar()", "navegable", recta=True)
 
-d.guardar("10-comunicacion.svg")
+d.guardar("10-comunicacion.svg", drawio=True)

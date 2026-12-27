@@ -12,4 +12,4 @@ d.flecha("v", "h", tipo="linea")
 d.flecha("v", "r", tipo="linea")
 d.flecha("r", "g", tipo="linea")
 
-d.guardar("17-estructura-compuesta.svg")
+d.guardar("17-estructura-compuesta.svg", drawio=True)

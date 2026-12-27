@@ -28,4 +28,4 @@ d.linea_tiempo(2.35, [
     (4.4, 5.4, "0.1 s", "espera"),
 ], "Plazo total: 0.9 s · Valor agregado: 0.5 s")
 
-d.guardar("05-vsm.svg")
+d.guardar("05-vsm.svg", drawio=True)

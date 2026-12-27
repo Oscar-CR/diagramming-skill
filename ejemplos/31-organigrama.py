@@ -15,4 +15,4 @@ d.flecha("d", "b", tipo="linea", lados="aba-arr")
 d.flecha("p", "a", tipo="linea", lados="aba-arr")
 d.flecha("b", "o", tipo="linea", lados="aba-arr")
 
-d.guardar("31-organigrama.svg")
+d.guardar("31-organigrama.svg", drawio=True)

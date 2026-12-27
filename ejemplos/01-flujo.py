@@ -30,4 +30,4 @@ d.flecha("q", "k", "Sí")
 d.flecha("k", "a")
 d.flecha("a", "g")
 
-d.guardar("01-flujo.svg")
+d.guardar("01-flujo.svg", drawio=True)

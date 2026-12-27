@@ -11,4 +11,4 @@ d.flecha("b", "c", "Envía avisos mediante")
 
 d.leyenda(("c4_persona", "Persona", {"color": "azul"}), ("color:azul", "Propio"), ("color:gris", "Externo"), ("linea:flujo", "Interacción"))
 
-d.guardar("26-c4-contexto.svg")
+d.guardar("26-c4-contexto.svg", drawio=True)

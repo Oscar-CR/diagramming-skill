@@ -23,4 +23,4 @@ d.flecha("b", "b2", tipo="linea", lados="aba-arr")
 d.flecha("c", "c1", tipo="linea", lados="aba-arr")
 d.flecha("c", "c2", tipo="linea", lados="aba-arr")
 
-d.guardar("32-edt.svg")
+d.guardar("32-edt.svg", drawio=True)

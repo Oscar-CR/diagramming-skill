@@ -17,4 +17,4 @@ d.flecha("b", "a", "desbloquear")
 d.flecha("b", "x", "dar de baja")
 d.flecha("x", "f")
 
-d.guardar("12-estados.svg")
+d.guardar("12-estados.svg", drawio=True)

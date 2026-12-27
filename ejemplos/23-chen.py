@@ -25,4 +25,4 @@ d.flecha("k", "s", tipo="linea", recta=True)
 d.flecha("v", "s", tipo="linea", recta=True)
 d.flecha("n", "r", tipo="linea", recta=True)
 
-d.guardar("23-chen.svg")
+d.guardar("23-chen.svg", drawio=True)

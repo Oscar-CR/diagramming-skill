@@ -21,4 +21,4 @@ d.flecha("p", "g", "+", "dependencia")
 
 d.leyenda(("color:ambar", "Negocio"), ("color:cian", "Aplicación"), ("color:verde", "Tecnología"), ("color:morado", "Motivación"), ("linea:asignacion", "Asignación"), ("linea:servicio", "Sirve a"), ("linea:realizacion", "Realización"), ("linea:acceso", "Acceso"), ("linea:dependencia", "Influencia"))
 
-d.guardar("29-archimate.svg")
+d.guardar("29-archimate.svg", drawio=True)

@@ -22,4 +22,4 @@ d.flecha("a", "g", tipo="linea")
 d.flecha("b", "g", tipo="linea")
 d.flecha("g", "o", "TCP 1521", "linea")
 
-d.guardar("30-red.svg")
+d.guardar("30-red.svg", drawio=True)

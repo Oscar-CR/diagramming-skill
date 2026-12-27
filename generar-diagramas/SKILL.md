@@ -1,6 +1,6 @@
 ---
 name: generar-diagramas
-description: "Genera diagramas profesionales en SVG y PNG con las figuras y reglas de su norma. Cubre flujo y procesos (ISO 5807, ASME, carriles, BPMN), los 14 tipos UML (clases, secuencia, casos de uso, actividad, estados, componentes, despliegue y demás), entidad-relación, DFD, C4, ArchiMate, redes e infraestructura, VSM, Ishikawa, Gantt, mapas mentales, organigramas, árboles, SIPOC y otros. Úsala siempre que alguien pida un diagrama, flujograma, esquema, mapa de proceso, modelo de datos, arquitectura o topología, o quiera dibujar, documentar, corregir o convertir cómo funciona un proceso o sistema, aunque no nombre el tipo de diagrama. No es para gráficas de datos numéricos (barras, líneas) ni para ilustraciones."
+description: "Genera diagramas profesionales en SVG, PNG y draw.io editable con las figuras y reglas de su norma. Cubre flujo y procesos (ISO 5807, ASME, carriles, BPMN), los 14 tipos UML (clases, secuencia, casos de uso, actividad, estados, componentes, despliegue y demás), entidad-relación, DFD, C4, ArchiMate, redes e infraestructura, VSM, Ishikawa, Gantt, mapas mentales, organigramas, árboles, SIPOC y otros. Úsala siempre que alguien pida un diagrama, flujograma, esquema, mapa de proceso, modelo de datos, arquitectura o topología, o quiera dibujar, documentar, corregir o convertir cómo funciona un proceso o sistema, aunque no nombre el tipo de diagrama. No es para gráficas de datos numéricos (barras, líneas) ni para ilustraciones."
 ---
 
 # Generar diagramas
@@ -16,7 +16,7 @@ Produce diagramas que un especialista en la norma daría por correctos y que cua
 5. **Dibuja con el motor** (sección 4). Usa Mermaid cuando el destino lo muestre de forma nativa (GitHub, GitLab, Notion, wikis) y el usuario quiera texto editable, o para los tipos que la sección 2 le asigna.
 6. **Corrige todo `FALLO`** que imprima el motor. Cada `aviso` se corrige o se justifica.
 7. **Abre el PNG y míralo.** La revisión automática no detecta un orden confuso, un hueco enorme ni una regla de negocio equivocada. Corrige y repite hasta que esté limpio.
-8. **Entrega** el SVG y el PNG, con los supuestos y los puntos por confirmar.
+8. **Entrega** el SVG y el PNG (y el `.drawio`, si van a editarlo), con los supuestos y los puntos por confirmar.
 
 ## 2. Qué diagrama elegir
 
@@ -98,6 +98,16 @@ cp "RUTA_DE_LA_SKILL/scripts/diagramas.py" .
 
 `guardar()` crea también el PNG junto al SVG, sin pasos extra: usa `rsvg-convert`, Chrome, Chromium, Edge o `cairosvg`, lo que encuentre, y la línea `creado:` dice qué archivos dejó. Si solo aparece el SVG, entrega el SVG y di que no pudiste revisarlo a la vista. Si no puedes ejecutar Python, usa Mermaid (`references/mermaid-y-formatos.md`) y avisa de las figuras que no estén disponibles.
 
+### Versión editable en draw.io
+
+Si el usuario quiere editar el diagrama a mano, o menciona draw.io o diagrams.net, usa `d.guardar("nombre.svg", drawio=True)`. Crea un `.drawio` con la misma disposición:
+
+- Cada figura se mueve, se recolorea y se renombra, y sus flechas la siguen. Carriles, grupos y paquetes arrastran su contenido. Las clases y tablas tienen filas editables.
+- En Secuencia, los mensajes van unidos a las líneas de vida y barras; los marcos (`alt`, `loop`), notas y `ref` se mueven aparte.
+- En Ishikawa y Tiempos, y en lo dibujado con `d.libre()` o `d.linea_tiempo()`, cada línea, caja y texto se edita, pero no hay conexiones.
+
+Revisa el PNG igual que siempre: los dos archivos salen del mismo trazado. Al entregarlo, avisa de que los cambios hechos en draw.io no vuelven al código ni pasan por la revisión de reglas; si después piden otro cambio, pregunta sobre cuál de las dos versiones.
+
 ### Funciones
 
 ```text
@@ -109,7 +119,7 @@ d.pool(id, texto, col_inicial, col_final, fila_inicial, carriles=[("Ventas", 1),
 d.leyenda(("figura", "significado", {"color": "azul"}), ("linea:tipo", "significado"), ("color:azul", "significado"))
 d.linea_tiempo(fila, [(col0, col1, "2 días", "espera"), (col1, col2, "39 s", "valor")], "resumen")
 d.libre(svg, x0, y0, x1, y1)
-d.guardar("nombre.svg")
+d.guardar("nombre.svg", drawio=False)  # drawio=True crea también nombre.drawio; vale para las cuatro clases
 Secuencia(titulo, participantes, pasos, subtitulo="", numerar=False).guardar("nombre.svg")
 Ishikawa(titulo, efecto, {"Categoría": ["causa", ("causa", ["subcausa"])]}, subtitulo="").guardar("nombre.svg")
 Tiempos(titulo, [("Línea", ["Estado alto", "Estado bajo"], [(0, "Estado bajo"), (150, "Estado alto")])], fin=800, unidad="ms",

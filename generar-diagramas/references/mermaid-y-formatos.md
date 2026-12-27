@@ -202,4 +202,5 @@ requirementDiagram
 **Otros formatos, si el usuario los pide:**
 - **PlantUML:** para equipos que ya lo usan. No envíes contenido de la organización a servidores públicos de PlantUML, Kroki ni similares: usa una instalación local.
 - **BPMN editable (Camunda, bpmn.io, Bizagi):** entrega un `.bpmn` con XML de BPMN 2.0, incluida la sección `BPMNDI` con coordenadas; sin ella las herramientas no lo muestran. El SVG no es ejecutable.
-- **draw.io, Visio, Figma, PowerPoint:** aceptan el SVG como imagen o grupo de formas, no como diagrama con conectores vivos. Avísalo.
+- **draw.io (diagrams.net):** `guardar("nombre.svg", drawio=True)` crea además un `.drawio` editable. Sirve para cualquier diagrama hecho con el motor, no para los de Mermaid.
+- **Visio, Figma, PowerPoint:** aceptan el SVG como imagen o grupo de formas, no como diagrama con conectores vivos. Avísalo.

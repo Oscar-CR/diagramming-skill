@@ -17,4 +17,4 @@ d.flecha("r", "o", "Ejecuta SQL en [JDBC/TCP]")
 
 d.leyenda(("color:azul", "Componente"), ("color:gris", "Fuera del contenedor"), ("linea:flujo", "Interacción"))
 
-d.guardar("28-c4-componentes.svg")
+d.guardar("28-c4-componentes.svg", drawio=True)

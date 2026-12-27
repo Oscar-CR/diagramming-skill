@@ -9,4 +9,4 @@ d = Ishikawa("Ishikawa: fallos de acceso", "6 % de accesos fallan (ilustrativo)"
     "Medio ambiente": ["Red inestable"],
 }, "Hipótesis por comprobar con datos")
 
-d.guardar("07-ishikawa.svg")
+d.guardar("07-ishikawa.svg", drawio=True)

@@ -16,4 +16,4 @@ d.flecha("o", "h", "guarda")
 d.flecha("c", "h", "se compara con")
 d.flecha("b", "s", "abre")
 
-d.guardar("35-mapa-conceptual.svg")
+d.guardar("35-mapa-conceptual.svg", drawio=True)

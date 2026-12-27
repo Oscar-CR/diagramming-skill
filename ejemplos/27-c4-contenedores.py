@@ -16,4 +16,4 @@ d.flecha("a", "o", "Consulta usuarios en [JDBC/TCP]")
 
 d.leyenda(("c4_persona", "Persona", {"color": "azul"}), ("color:azul", "Propio"), ("color:gris", "Externo"), ("linea:flujo", "Interacción"))
 
-d.guardar("27-c4-contenedores.svg")
+d.guardar("27-c4-contenedores.svg", drawio=True)

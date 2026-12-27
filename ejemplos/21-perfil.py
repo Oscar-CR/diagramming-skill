@@ -11,4 +11,4 @@ d.flecha("s", "m")
 d.flecha("a", "o")
 d.grupo("p", "«profile» SeguridadBPMS", ["m", "o", "s", "a"], "paquete")
 
-d.guardar("21-perfil.svg")
+d.guardar("21-perfil.svg", drawio=True)

@@ -34,4 +34,4 @@ d.nodo("n41", "proceso", 4, 1.25, "Auditoría", w=190, h=48)
 
 d.flecha("h3", "h4")
 
-d.guardar("06-sipoc.svg")
+d.guardar("06-sipoc.svg", drawio=True)

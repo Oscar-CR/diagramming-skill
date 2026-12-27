@@ -41,4 +41,4 @@ d.flecha("e", "u", "Acceso", "mensaje")
 d.flecha("n", "u", "Error", "mensaje")
 d.flecha("a", "u", "Bloqueo", "mensaje")
 
-d.guardar("03-bpmn.svg")
+d.guardar("03-bpmn.svg", drawio=True)

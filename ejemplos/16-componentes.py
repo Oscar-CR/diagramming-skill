@@ -17,4 +17,4 @@ d.flecha("m", "i1", tipo="linea")
 d.flecha("a", "i2", tipo="linea")
 d.flecha("p", "i3", tipo="linea")
 
-d.guardar("16-componentes.svg")
+d.guardar("16-componentes.svg", drawio=True)

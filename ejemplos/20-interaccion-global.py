@@ -17,4 +17,4 @@ d.flecha("s", "f")
 d.flecha("q", "k", "[no válido]")
 d.flecha("k", "f2")
 
-d.guardar("20-interaccion-global.svg")
+d.guardar("20-interaccion-global.svg", drawio=True)

@@ -32,4 +32,4 @@ d.flecha("q", "r", "[no válidas]")
 d.flecha("r", "e")
 d.flecha("e", "f2")
 
-d.guardar("11-actividad.svg")
+d.guardar("11-actividad.svg", drawio=True)

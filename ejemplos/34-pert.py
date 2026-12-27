@@ -17,4 +17,4 @@ d.flecha("e", "f")
 d.nodo("l", "pert", 0, 1.7, "Actividad", "gris", ip="Inicio t.", dur="Dur.", fp="Fin t.", it="Inicio T.", holgura="Holg.", ft="Fin T.", w=190)
 d.nodo("ln", "anotacion", 1.1, 1.7, "t. = temprano · T. = tardío", w=200)
 
-d.guardar("34-pert.svg")
+d.guardar("34-pert.svg", drawio=True)

@@ -13,4 +13,4 @@ d.flecha("s", "o", "TCP 1521", "asociacion")
 d.flecha("a", "s", "«deploy»", "dependencia")
 d.flecha("q", "o", "«deploy»", "dependencia")
 
-d.guardar("18-despliegue.svg")
+d.guardar("18-despliegue.svg", drawio=True)

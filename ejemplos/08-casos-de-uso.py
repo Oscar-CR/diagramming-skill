@@ -17,4 +17,4 @@ d.flecha("a", "d", tipo="asociacion", recta=True)
 d.flecha("l", "v", "«include»", "dependencia", recta=True)
 d.flecha("k", "l", "«extend»", "dependencia", recta=True)
 
-d.guardar("08-casos-de-uso.svg")
+d.guardar("08-casos-de-uso.svg", drawio=True)

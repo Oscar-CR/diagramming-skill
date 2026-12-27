@@ -15,4 +15,4 @@ d.flecha("s", "c", tipo="dependencia")
 d.flecha("r", "u", tipo="dependencia")
 d.flecha("u", "e", "abre", "asociacion", m1="1", m2="0..*")
 
-d.guardar("13-clases.svg")
+d.guardar("13-clases.svg", drawio=True)

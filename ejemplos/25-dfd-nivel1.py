@@ -20,4 +20,4 @@ d.flecha("p3", "d1", "intentos y estado")
 d.flecha("p3", "a", "aviso de bloqueo")
 d.flecha("p3", "u", "acceso rechazado")
 
-d.guardar("25-dfd-nivel1.svg")
+d.guardar("25-dfd-nivel1.svg", drawio=True)

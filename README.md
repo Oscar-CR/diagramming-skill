@@ -1,6 +1,6 @@
 # Skill para generar diagramas
 
-Skill de Claude que dibuja diagramas en SVG y PNG con las figuras y reglas de su norma. Cubre 43 tipos: procesos, los 14 de UML, datos, arquitectura, redes, gestión y los de Mermaid.
+Skill de Claude que dibuja diagramas en SVG, PNG y draw.io editable con las figuras y reglas de su norma. Cubre 43 tipos: procesos, los 14 de UML, datos, arquitectura, redes, gestión y los de Mermaid.
 
 Pides el diagrama con tus palabras. Claude elige el tipo, lo dibuja, comprueba las reglas y revisa la imagen antes de entregarla.
 
@@ -10,6 +10,7 @@ Pides el diagrama con tus palabras. Claude elige el tipo, lo dibuja, comprueba l
 
 - [Instalación](#instalación)
 - [Uso](#uso)
+- [Editar en draw.io](#editar-en-drawio)
 - [Ejemplos de cada diagrama](#ejemplos-de-cada-diagrama)
 - [Documentación del motor](#documentación-del-motor)
 - [Limitaciones](#limitaciones)
@@ -88,9 +89,23 @@ No hace falta nombrar la skill: basta con pedir un diagrama. Tampoco hace falta 
 | Un diagrama a partir de tu código | «Haz el diagrama de secuencia de lo que pasa al llamar a este endpoint» |
 | Que elija el tipo por ti | «Necesito explicar a dirección cómo se conectan nuestros sistemas» |
 | Corregir uno existente | «Revisa este BPMN y corrige lo que no cumpla la norma» |
+| Editarlo tú en draw.io | «Dámelo también en draw.io para moverle cosas» |
 | Texto editable | «Hazlo en Mermaid para pegarlo en la wiki» |
 
 Para un mejor resultado, di quién participa, qué pasa cuando algo falla y quién leerá el diagrama. Lo que falte se marca como «por confirmar» en vez de inventarse.
+
+## Editar en draw.io
+
+Pide el diagrama «en draw.io» y recibirás un archivo `.drawio`. Ábrelo en [app.diagrams.net](https://app.diagrams.net) con **File > Open from > Device**, o en la aplicación de escritorio.
+
+| Diagrama | Qué puedes editar |
+|---|---|
+| La mayoría | Mover, recolorear y renombrar figuras; las flechas siguen conectadas. Los carriles, grupos y paquetes arrastran su contenido, y las clases y tablas tienen filas editables |
+| Secuencia | Los mensajes van unidos a las líneas de vida. Los marcos (`alt`, `loop`) y las notas se mueven aparte |
+| Ishikawa y Tiempos | Cada línea, caja y texto por separado, sin conexiones entre ellos |
+| Los ocho de Mermaid | No se exportan a draw.io: se editan en su texto |
+
+Lo que cambies en draw.io no vuelve a la skill ni pasa por su revisión de reglas.
 
 ## Ejemplos de cada diagrama
 
@@ -116,6 +131,8 @@ Reglas de esta familia: [procesos.md](generar-diagramas/references/procesos.md)
 **Pídelo así:** «Haz el diagrama de flujo del login: captura, búsqueda del usuario, validación y bloqueo al quinto intento.»
 
 ![Flujo (ISO 5807)](ejemplos/01-flujo.svg)
+
+[Abrir en draw.io: 01-flujo.drawio](ejemplos/01-flujo.drawio)
 
 <details>
 <summary>Código: 01-flujo.py</summary>
@@ -153,7 +170,7 @@ d.flecha("q", "k", "Sí")
 d.flecha("k", "a")
 d.flecha("a", "g")
 
-d.guardar("01-flujo.svg")
+d.guardar("01-flujo.svg", drawio=True)
 ```
 
 </details>
@@ -165,6 +182,8 @@ d.guardar("01-flujo.svg")
 **Pídelo así:** «Haz el flujo del login con carriles para usuario, BPMS y Oracle.»
 
 ![Flujo con carriles](ejemplos/02-flujo-carriles.svg)
+
+[Abrir en draw.io: 02-flujo-carriles.drawio](ejemplos/02-flujo-carriles.drawio)
 
 <details>
 <summary>Código: 02-flujo-carriles.py</summary>
@@ -197,7 +216,7 @@ d.flecha("w", "f")
 d.flecha("o", "e", "No")
 d.flecha("e", "c")
 
-d.guardar("02-flujo-carriles.svg")
+d.guardar("02-flujo-carriles.svg", drawio=True)
 ```
 
 </details>
@@ -209,6 +228,8 @@ d.guardar("02-flujo-carriles.svg")
 **Pídelo así:** «Modela en BPMN el login entre el usuario y la organización, con el camino de error y el de bloqueo.»
 
 ![BPMN 2.0](ejemplos/03-bpmn.svg)
+
+[Abrir en draw.io: 03-bpmn.drawio](ejemplos/03-bpmn.drawio)
 
 <details>
 <summary>Código: 03-bpmn.py</summary>
@@ -257,7 +278,7 @@ d.flecha("e", "u", "Acceso", "mensaje")
 d.flecha("n", "u", "Error", "mensaje")
 d.flecha("a", "u", "Bloqueo", "mensaje")
 
-d.guardar("03-bpmn.svg")
+d.guardar("03-bpmn.svg", drawio=True)
 ```
 
 </details>
@@ -269,6 +290,8 @@ d.guardar("03-bpmn.svg")
 **Pídelo así:** «Haz el cursograma ASME de una solicitud de acceso, con tiempos y resumen.»
 
 ![Cursograma ASME](ejemplos/04-asme.svg)
+
+[Abrir en draw.io: 04-asme.drawio](ejemplos/04-asme.drawio)
 
 <details>
 <summary>Código: 04-asme.py</summary>
@@ -319,7 +342,7 @@ d.nodo("res", "tabla", 2.5, 3, "Resumen", columnas=[
     ("7", "Total", "12.9 s"),
 ])
 
-d.guardar("04-asme.svg")
+d.guardar("04-asme.svg", drawio=True)
 ```
 
 </details>
@@ -331,6 +354,8 @@ d.guardar("04-asme.svg")
 **Pídelo así:** «Dibuja el VSM actual del login con tiempos de ciclo y la línea de tiempo.»
 
 ![VSM](ejemplos/05-vsm.svg)
+
+[Abrir en draw.io: 05-vsm.drawio](ejemplos/05-vsm.drawio)
 
 <details>
 <summary>Código: 05-vsm.py</summary>
@@ -366,7 +391,7 @@ d.linea_tiempo(2.35, [
     (4.4, 5.4, "0.1 s", "espera"),
 ], "Plazo total: 0.9 s · Valor agregado: 0.5 s")
 
-d.guardar("05-vsm.svg")
+d.guardar("05-vsm.svg", drawio=True)
 ```
 
 </details>
@@ -378,6 +403,8 @@ d.guardar("05-vsm.svg")
 **Pídelo así:** «Haz el SIPOC del login.»
 
 ![SIPOC](ejemplos/06-sipoc.svg)
+
+[Abrir en draw.io: 06-sipoc.drawio](ejemplos/06-sipoc.drawio)
 
 <details>
 <summary>Código: 06-sipoc.py</summary>
@@ -419,7 +446,7 @@ d.nodo("n41", "proceso", 4, 1.25, "Auditoría", w=190, h=48)
 
 d.flecha("h3", "h4")
 
-d.guardar("06-sipoc.svg")
+d.guardar("06-sipoc.svg", drawio=True)
 ```
 
 </details>
@@ -431,6 +458,8 @@ d.guardar("06-sipoc.svg")
 **Pídelo así:** «Haz un Ishikawa de por qué fallan los accesos.»
 
 ![Ishikawa](ejemplos/07-ishikawa.svg)
+
+[Abrir en draw.io: 07-ishikawa.drawio](ejemplos/07-ishikawa.drawio)
 
 <details>
 <summary>Código: 07-ishikawa.py</summary>
@@ -447,7 +476,7 @@ d = Ishikawa("Ishikawa: fallos de acceso", "6 % de accesos fallan (ilustrativo)"
     "Medio ambiente": ["Red inestable"],
 }, "Hipótesis por comprobar con datos")
 
-d.guardar("07-ishikawa.svg")
+d.guardar("07-ishikawa.svg", drawio=True)
 ```
 
 </details>
@@ -463,6 +492,8 @@ Reglas de esta familia: [uml.md](generar-diagramas/references/uml.md)
 **Pídelo así:** «Haz los casos de uso del acceso: usuario y administrador.»
 
 ![Casos de uso](ejemplos/08-casos-de-uso.svg)
+
+[Abrir en draw.io: 08-casos-de-uso.drawio](ejemplos/08-casos-de-uso.drawio)
 
 <details>
 <summary>Código: 08-casos-de-uso.py</summary>
@@ -487,7 +518,7 @@ d.flecha("a", "d", tipo="asociacion", recta=True)
 d.flecha("l", "v", "«include»", "dependencia", recta=True)
 d.flecha("k", "l", "«extend»", "dependencia", recta=True)
 
-d.guardar("08-casos-de-uso.svg")
+d.guardar("08-casos-de-uso.svg", drawio=True)
 ```
 
 </details>
@@ -499,6 +530,8 @@ d.guardar("08-casos-de-uso.svg")
 **Pídelo así:** «Haz el diagrama de secuencia del login, con el caso válido y el inválido.»
 
 ![Secuencia](ejemplos/09-secuencia.svg)
+
+[Abrir en draw.io: 09-secuencia.drawio](ejemplos/09-secuencia.drawio)
 
 <details>
 <summary>Código: 09-secuencia.py</summary>
@@ -538,7 +571,7 @@ d = Secuencia("Secuencia: Login por correo y contraseña", [
     ("fin",),
 ], "UML 2.5.1", True)
 
-d.guardar("09-secuencia.svg")
+d.guardar("09-secuencia.svg", drawio=True)
 ```
 
 </details>
@@ -550,6 +583,8 @@ d.guardar("09-secuencia.svg")
 **Pídelo así:** «Haz el diagrama de comunicación del login correcto.»
 
 ![Comunicación](ejemplos/10-comunicacion.svg)
+
+[Abrir en draw.io: 10-comunicacion.drawio](ejemplos/10-comunicacion.drawio)
 
 <details>
 <summary>Código: 10-comunicacion.py</summary>
@@ -570,7 +605,7 @@ d.flecha("f", "m", "1.1: iniciar()", "navegable", recta=True)
 d.flecha("m", "a", "1.1.1: autenticar()", "navegable", recta=True)
 d.flecha("a", "r", "1.1.1.1: buscar()", "navegable", recta=True)
 
-d.guardar("10-comunicacion.svg")
+d.guardar("10-comunicacion.svg", drawio=True)
 ```
 
 </details>
@@ -582,6 +617,8 @@ d.guardar("10-comunicacion.svg")
 **Pídelo así:** «Haz el diagrama de actividad del login; crear sesión y registrar acceso van en paralelo.»
 
 ![Actividad](ejemplos/11-actividad.svg)
+
+[Abrir en draw.io: 11-actividad.drawio](ejemplos/11-actividad.drawio)
 
 <details>
 <summary>Código: 11-actividad.py</summary>
@@ -621,7 +658,7 @@ d.flecha("q", "r", "[no válidas]")
 d.flecha("r", "e")
 d.flecha("e", "f2")
 
-d.guardar("11-actividad.svg")
+d.guardar("11-actividad.svg", drawio=True)
 ```
 
 </details>
@@ -633,6 +670,8 @@ d.guardar("11-actividad.svg")
 **Pídelo así:** «Haz el diagrama de estados de una cuenta de usuario.»
 
 ![Estados](ejemplos/12-estados.svg)
+
+[Abrir en draw.io: 12-estados.drawio](ejemplos/12-estados.drawio)
 
 <details>
 <summary>Código: 12-estados.py</summary>
@@ -657,7 +696,7 @@ d.flecha("b", "a", "desbloquear")
 d.flecha("b", "x", "dar de baja")
 d.flecha("x", "f")
 
-d.guardar("12-estados.svg")
+d.guardar("12-estados.svg", drawio=True)
 ```
 
 </details>
@@ -669,6 +708,8 @@ d.guardar("12-estados.svg")
 **Pídelo así:** «Haz el diagrama de clases del módulo de autenticación.»
 
 ![Clases](ejemplos/13-clases.svg)
+
+[Abrir en draw.io: 13-clases.drawio](ejemplos/13-clases.drawio)
 
 <details>
 <summary>Código: 13-clases.py</summary>
@@ -691,7 +732,7 @@ d.flecha("s", "c", tipo="dependencia")
 d.flecha("r", "u", tipo="dependencia")
 d.flecha("u", "e", "abre", "asociacion", m1="1", m2="0..*")
 
-d.guardar("13-clases.svg")
+d.guardar("13-clases.svg", drawio=True)
 ```
 
 </details>
@@ -703,6 +744,8 @@ d.guardar("13-clases.svg")
 **Pídelo así:** «Haz un diagrama de objetos de un acceso correcto.»
 
 ![Objetos](ejemplos/14-objetos.svg)
+
+[Abrir en draw.io: 14-objetos.drawio](ejemplos/14-objetos.drawio)
 
 <details>
 <summary>Código: 14-objetos.py</summary>
@@ -719,7 +762,7 @@ d.nodo("r", "clase", 0, 1, "r1: Rol", instancia=True, atributos=["nombre = \"Ana
 d.flecha("u", "s", tipo="linea")
 d.flecha("u", "r", tipo="linea")
 
-d.guardar("14-objetos.svg")
+d.guardar("14-objetos.svg", drawio=True)
 ```
 
 </details>
@@ -731,6 +774,8 @@ d.guardar("14-objetos.svg")
 **Pídelo así:** «Haz el diagrama de paquetes del módulo de acceso.»
 
 ![Paquetes](ejemplos/15-paquetes.svg)
+
+[Abrir en draw.io: 15-paquetes.drawio](ejemplos/15-paquetes.drawio)
 
 <details>
 <summary>Código: 15-paquetes.py</summary>
@@ -751,7 +796,7 @@ d.flecha("b", "a", "«import»", "dependencia")
 d.flecha("a", "d", "«import»", "dependencia")
 d.flecha("a", "c", "«import»", "dependencia")
 
-d.guardar("15-paquetes.svg")
+d.guardar("15-paquetes.svg", drawio=True)
 ```
 
 </details>
@@ -763,6 +808,8 @@ d.guardar("15-paquetes.svg")
 **Pídelo así:** «Haz el diagrama de componentes del acceso, con las interfaces que ofrece y usa cada uno.»
 
 ![Componentes](ejemplos/16-componentes.svg)
+
+[Abrir en draw.io: 16-componentes.drawio](ejemplos/16-componentes.drawio)
 
 <details>
 <summary>Código: 16-componentes.py</summary>
@@ -787,7 +834,7 @@ d.flecha("m", "i1", tipo="linea")
 d.flecha("a", "i2", tipo="linea")
 d.flecha("p", "i3", tipo="linea")
 
-d.guardar("16-componentes.svg")
+d.guardar("16-componentes.svg", drawio=True)
 ```
 
 </details>
@@ -799,6 +846,8 @@ d.guardar("16-componentes.svg")
 **Pídelo así:** «Muestra la estructura interna del servicio de autenticación.»
 
 ![Estructura compuesta](ejemplos/17-estructura-compuesta.svg)
+
+[Abrir en draw.io: 17-estructura-compuesta.drawio](ejemplos/17-estructura-compuesta.drawio)
 
 <details>
 <summary>Código: 17-estructura-compuesta.py</summary>
@@ -818,7 +867,7 @@ d.flecha("v", "h", tipo="linea")
 d.flecha("v", "r", tipo="linea")
 d.flecha("r", "g", tipo="linea")
 
-d.guardar("17-estructura-compuesta.svg")
+d.guardar("17-estructura-compuesta.svg", drawio=True)
 ```
 
 </details>
@@ -830,6 +879,8 @@ d.guardar("17-estructura-compuesta.svg")
 **Pídelo así:** «Haz el diagrama de despliegue: navegador, servidor BPMS y Oracle.»
 
 ![Despliegue](ejemplos/18-despliegue.svg)
+
+[Abrir en draw.io: 18-despliegue.drawio](ejemplos/18-despliegue.drawio)
 
 <details>
 <summary>Código: 18-despliegue.py</summary>
@@ -850,7 +901,7 @@ d.flecha("s", "o", "TCP 1521", "asociacion")
 d.flecha("a", "s", "«deploy»", "dependencia")
 d.flecha("q", "o", "«deploy»", "dependencia")
 
-d.guardar("18-despliegue.svg")
+d.guardar("18-despliegue.svg", drawio=True)
 ```
 
 </details>
@@ -862,6 +913,8 @@ d.guardar("18-despliegue.svg")
 **Pídelo así:** «Haz el diagrama de tiempos del login en milisegundos.»
 
 ![Tiempos](ejemplos/19-tiempos.svg)
+
+[Abrir en draw.io: 19-tiempos.drawio](ejemplos/19-tiempos.drawio)
 
 <details>
 <summary>Código: 19-tiempos.py</summary>
@@ -883,7 +936,7 @@ d = Tiempos("Tiempos: Login por correo y contraseña", [
     ("Oracle", ["Consultando", "Inactivo"], [(0, "Inactivo"), (200, "Consultando"), (400, "Inactivo")]),
 ], 800, "ms", "UML 2.5.1 · tiempos ilustrativos", mensajes=[(150, 0, 1, "autenticar()"), (200, 1, 2, "consultar()")], restricciones=[(1, 150, 650, "menos de 500 ms")])
 
-d.guardar("19-tiempos.svg")
+d.guardar("19-tiempos.svg", drawio=True)
 ```
 
 </details>
@@ -895,6 +948,8 @@ d.guardar("19-tiempos.svg")
 **Pídelo así:** «Haz la vista global de interacción del acceso.»
 
 ![Vista global de interacción](ejemplos/20-interaccion-global.svg)
+
+[Abrir en draw.io: 20-interaccion-global.drawio](ejemplos/20-interaccion-global.drawio)
 
 <details>
 <summary>Código: 20-interaccion-global.py</summary>
@@ -919,7 +974,7 @@ d.flecha("s", "f")
 d.flecha("q", "k", "[no válido]")
 d.flecha("k", "f2")
 
-d.guardar("20-interaccion-global.svg")
+d.guardar("20-interaccion-global.svg", drawio=True)
 ```
 
 </details>
@@ -931,6 +986,8 @@ d.guardar("20-interaccion-global.svg")
 **Pídelo así:** «Haz un perfil UML con estereotipos de seguridad.»
 
 ![Perfil](ejemplos/21-perfil.svg)
+
+[Abrir en draw.io: 21-perfil.drawio](ejemplos/21-perfil.drawio)
 
 <details>
 <summary>Código: 21-perfil.py</summary>
@@ -949,7 +1006,7 @@ d.flecha("s", "m")
 d.flecha("a", "o")
 d.grupo("p", "«profile» SeguridadBPMS", ["m", "o", "s", "a"], "paquete")
 
-d.guardar("21-perfil.svg")
+d.guardar("21-perfil.svg", drawio=True)
 ```
 
 </details>
@@ -965,6 +1022,8 @@ Reglas de esta familia: [datos.md](generar-diagramas/references/datos.md)
 **Pídelo así:** «Haz el modelo entidad-relación de usuarios, sesiones, intentos y roles para Oracle.»
 
 ![Entidad-relación (pata de gallo)](ejemplos/22-entidad-relacion.svg)
+
+[Abrir en draw.io: 22-entidad-relacion.drawio](ejemplos/22-entidad-relacion.drawio)
 
 <details>
 <summary>Código: 22-entidad-relacion.py</summary>
@@ -996,7 +1055,7 @@ d.flecha("u", "i", "genera", "er_no_identificante", c1="1", c2="0..*")
 d.flecha("u", "x", "tiene", "er", c1="1", c2="1..*")
 d.flecha("r", "x", "se asigna en", "er", c1="1", c2="0..*")
 
-d.guardar("22-entidad-relacion.svg")
+d.guardar("22-entidad-relacion.svg", drawio=True)
 ```
 
 </details>
@@ -1008,6 +1067,8 @@ d.guardar("22-entidad-relacion.svg")
 **Pídelo así:** «Haz el modelo conceptual de Chen del acceso.»
 
 ![Entidad-relación (Chen)](ejemplos/23-chen.svg)
+
+[Abrir en draw.io: 23-chen.drawio](ejemplos/23-chen.drawio)
 
 <details>
 <summary>Código: 23-chen.py</summary>
@@ -1040,7 +1101,7 @@ d.flecha("k", "s", tipo="linea", recta=True)
 d.flecha("v", "s", tipo="linea", recta=True)
 d.flecha("n", "r", tipo="linea", recta=True)
 
-d.guardar("23-chen.svg")
+d.guardar("23-chen.svg", drawio=True)
 ```
 
 </details>
@@ -1052,6 +1113,8 @@ d.guardar("23-chen.svg")
 **Pídelo así:** «Haz el DFD de contexto del control de acceso.»
 
 ![DFD de contexto](ejemplos/24-dfd-contexto.svg)
+
+[Abrir en draw.io: 24-dfd-contexto.drawio](ejemplos/24-dfd-contexto.drawio)
 
 <details>
 <summary>Código: 24-dfd-contexto.py</summary>
@@ -1069,7 +1132,7 @@ d.flecha("u", "p", "credenciales")
 d.flecha("p", "u", "resultado de acceso")
 d.flecha("p", "a", "aviso de bloqueo")
 
-d.guardar("24-dfd-contexto.svg")
+d.guardar("24-dfd-contexto.svg", drawio=True)
 ```
 
 </details>
@@ -1081,6 +1144,8 @@ d.guardar("24-dfd-contexto.svg")
 **Pídelo así:** «Haz el DFD de nivel 1 del control de acceso.»
 
 ![DFD nivel 1](ejemplos/25-dfd-nivel1.svg)
+
+[Abrir en draw.io: 25-dfd-nivel1.drawio](ejemplos/25-dfd-nivel1.drawio)
 
 <details>
 <summary>Código: 25-dfd-nivel1.py</summary>
@@ -1108,7 +1173,7 @@ d.flecha("p3", "d1", "intentos y estado")
 d.flecha("p3", "a", "aviso de bloqueo")
 d.flecha("p3", "u", "acceso rechazado")
 
-d.guardar("25-dfd-nivel1.svg")
+d.guardar("25-dfd-nivel1.svg", drawio=True)
 ```
 
 </details>
@@ -1124,6 +1189,8 @@ Reglas de esta familia: [arquitectura.md](generar-diagramas/references/arquitect
 **Pídelo así:** «Haz el diagrama C4 de contexto del BPMS.»
 
 ![C4: contexto](ejemplos/26-c4-contexto.svg)
+
+[Abrir en draw.io: 26-c4-contexto.drawio](ejemplos/26-c4-contexto.drawio)
 
 <details>
 <summary>Código: 26-c4-contexto.py</summary>
@@ -1142,7 +1209,7 @@ d.flecha("b", "c", "Envía avisos mediante")
 
 d.leyenda(("c4_persona", "Persona", {"color": "azul"}), ("color:azul", "Propio"), ("color:gris", "Externo"), ("linea:flujo", "Interacción"))
 
-d.guardar("26-c4-contexto.svg")
+d.guardar("26-c4-contexto.svg", drawio=True)
 ```
 
 </details>
@@ -1154,6 +1221,8 @@ d.guardar("26-c4-contexto.svg")
 **Pídelo así:** «Haz el C4 de contenedores del BPMS.»
 
 ![C4: contenedores](ejemplos/27-c4-contenedores.svg)
+
+[Abrir en draw.io: 27-c4-contenedores.drawio](ejemplos/27-c4-contenedores.drawio)
 
 <details>
 <summary>Código: 27-c4-contenedores.py</summary>
@@ -1177,7 +1246,7 @@ d.flecha("a", "o", "Consulta usuarios en [JDBC/TCP]")
 
 d.leyenda(("c4_persona", "Persona", {"color": "azul"}), ("color:azul", "Propio"), ("color:gris", "Externo"), ("linea:flujo", "Interacción"))
 
-d.guardar("27-c4-contenedores.svg")
+d.guardar("27-c4-contenedores.svg", drawio=True)
 ```
 
 </details>
@@ -1189,6 +1258,8 @@ d.guardar("27-c4-contenedores.svg")
 **Pídelo así:** «Haz el C4 de componentes de la autenticación.»
 
 ![C4: componentes](ejemplos/28-c4-componentes.svg)
+
+[Abrir en draw.io: 28-c4-componentes.drawio](ejemplos/28-c4-componentes.drawio)
 
 <details>
 <summary>Código: 28-c4-componentes.py</summary>
@@ -1213,7 +1284,7 @@ d.flecha("r", "o", "Ejecuta SQL en [JDBC/TCP]")
 
 d.leyenda(("color:azul", "Componente"), ("color:gris", "Fuera del contenedor"), ("linea:flujo", "Interacción"))
 
-d.guardar("28-c4-componentes.svg")
+d.guardar("28-c4-componentes.svg", drawio=True)
 ```
 
 </details>
@@ -1225,6 +1296,8 @@ d.guardar("28-c4-componentes.svg")
 **Pídelo así:** «Haz una vista ArchiMate del acceso al BPMS por capas.»
 
 ![ArchiMate](ejemplos/29-archimate.svg)
+
+[Abrir en draw.io: 29-archimate.drawio](ejemplos/29-archimate.drawio)
 
 <details>
 <summary>Código: 29-archimate.py</summary>
@@ -1253,7 +1326,7 @@ d.flecha("p", "g", "+", "dependencia")
 
 d.leyenda(("color:ambar", "Negocio"), ("color:cian", "Aplicación"), ("color:verde", "Tecnología"), ("color:morado", "Motivación"), ("linea:asignacion", "Asignación"), ("linea:servicio", "Sirve a"), ("linea:realizacion", "Realización"), ("linea:acceso", "Acceso"), ("linea:dependencia", "Influencia"))
 
-d.guardar("29-archimate.svg")
+d.guardar("29-archimate.svg", drawio=True)
 ```
 
 </details>
@@ -1265,6 +1338,8 @@ d.guardar("29-archimate.svg")
 **Pídelo así:** «Dibuja la topología: internet, cortafuegos, balanceador, dos servidores y Oracle.»
 
 ![Red e infraestructura](ejemplos/30-red.svg)
+
+[Abrir en draw.io: 30-red.drawio](ejemplos/30-red.drawio)
 
 <details>
 <summary>Código: 30-red.py</summary>
@@ -1294,7 +1369,7 @@ d.flecha("a", "g", tipo="linea")
 d.flecha("b", "g", tipo="linea")
 d.flecha("g", "o", "TCP 1521", "linea")
 
-d.guardar("30-red.svg")
+d.guardar("30-red.svg", drawio=True)
 ```
 
 </details>
@@ -1310,6 +1385,8 @@ Reglas de esta familia: [otros.md](generar-diagramas/references/otros.md)
 **Pídelo así:** «Haz el organigrama del equipo de acceso.»
 
 ![Organigrama](ejemplos/31-organigrama.svg)
+
+[Abrir en draw.io: 31-organigrama.drawio](ejemplos/31-organigrama.drawio)
 
 <details>
 <summary>Código: 31-organigrama.py</summary>
@@ -1332,7 +1409,7 @@ d.flecha("d", "b", tipo="linea", lados="aba-arr")
 d.flecha("p", "a", tipo="linea", lados="aba-arr")
 d.flecha("b", "o", tipo="linea", lados="aba-arr")
 
-d.guardar("31-organigrama.svg")
+d.guardar("31-organigrama.svg", drawio=True)
 ```
 
 </details>
@@ -1344,6 +1421,8 @@ d.guardar("31-organigrama.svg")
 **Pídelo así:** «Haz la EDT del proyecto de login.»
 
 ![EDT / WBS](ejemplos/32-edt.svg)
+
+[Abrir en draw.io: 32-edt.drawio](ejemplos/32-edt.drawio)
 
 <details>
 <summary>Código: 32-edt.py</summary>
@@ -1374,7 +1453,7 @@ d.flecha("b", "b2", tipo="linea", lados="aba-arr")
 d.flecha("c", "c1", tipo="linea", lados="aba-arr")
 d.flecha("c", "c2", tipo="linea", lados="aba-arr")
 
-d.guardar("32-edt.svg")
+d.guardar("32-edt.svg", drawio=True)
 ```
 
 </details>
@@ -1386,6 +1465,8 @@ d.guardar("32-edt.svg")
 **Pídelo así:** «Haz el árbol de decisión sobre agregar un segundo factor, con estos costos y probabilidades: …»
 
 ![Árbol de decisión](ejemplos/33-arbol-decision.svg)
+
+[Abrir en draw.io: 33-arbol-decision.drawio](ejemplos/33-arbol-decision.drawio)
 
 <details>
 <summary>Código: 33-arbol-decision.py</summary>
@@ -1412,7 +1493,7 @@ d.flecha("b", "r4", "Sin incidente 75 %", "linea", recta=True)
 
 d.leyenda(("arbol_decision", "Decisión", {"color": "ambar"}), ("arbol_azar", "Azar", {"color": "azul"}), ("arbol_resultado", "Resultado"))
 
-d.guardar("33-arbol-decision.svg")
+d.guardar("33-arbol-decision.svg", drawio=True)
 ```
 
 </details>
@@ -1424,6 +1505,8 @@ d.guardar("33-arbol-decision.svg")
 **Pídelo así:** «Haz el PERT de la implantación con estas tareas y duraciones: …»
 
 ![PERT / CPM](ejemplos/34-pert.svg)
+
+[Abrir en draw.io: 34-pert.drawio](ejemplos/34-pert.drawio)
 
 <details>
 <summary>Código: 34-pert.py</summary>
@@ -1448,7 +1531,7 @@ d.flecha("e", "f")
 d.nodo("l", "pert", 0, 1.7, "Actividad", "gris", ip="Inicio t.", dur="Dur.", fp="Fin t.", it="Inicio T.", holgura="Holg.", ft="Fin T.", w=190)
 d.nodo("ln", "anotacion", 1.1, 1.7, "t. = temprano · T. = tardío", w=200)
 
-d.guardar("34-pert.svg")
+d.guardar("34-pert.svg", drawio=True)
 ```
 
 </details>
@@ -1460,6 +1543,8 @@ d.guardar("34-pert.svg")
 **Pídelo así:** «Haz un mapa conceptual de la autenticación.»
 
 ![Mapa conceptual](ejemplos/35-mapa-conceptual.svg)
+
+[Abrir en draw.io: 35-mapa-conceptual.drawio](ejemplos/35-mapa-conceptual.drawio)
 
 <details>
 <summary>Código: 35-mapa-conceptual.py</summary>
@@ -1483,7 +1568,7 @@ d.flecha("o", "h", "guarda")
 d.flecha("c", "h", "se compara con")
 d.flecha("b", "s", "abre")
 
-d.guardar("35-mapa-conceptual.svg")
+d.guardar("35-mapa-conceptual.svg", drawio=True)
 ```
 
 </details>
@@ -1726,7 +1811,7 @@ d.flecha("q", "p", "Sí")
 d.flecha("q", "c", "No")
 d.flecha("c", "r")
 d.flecha("p", "f")
-d.guardar("factura.svg")
+d.guardar("factura.svg", drawio=True)
 ```
 
 Se colocan los nodos en una cuadrícula de columna y fila; el motor traza las flechas sin atravesar figuras.
@@ -1739,7 +1824,7 @@ Se colocan los nodos en una cuadrícula de columna y fila; el motor traza las fl
 | `Ishikawa` | Causa y efecto |
 | `norma="…"` | Activa la revisión: `flujo`, `bpmn`, `dfd`, `er`, `c4`, `casos_uso`, `estados`, `actividad`, `clases` |
 
-`guardar()` crea el SVG y, si hay con qué, el PNG. Después informa de lo que encontró:
+`guardar()` crea el SVG y, si hay con qué, el PNG. Con `drawio=True` crea también el `.drawio` editable. Después informa de lo que encontró:
 
 - **`FALLO`:** hay que corregirlo. Por ejemplo, una decisión con una sola salida o un texto que no cabe.
 - **`aviso`:** conviene revisarlo. Por ejemplo, líneas que se cruzan.
@@ -1776,4 +1861,4 @@ npx -p @mermaid-js/mermaid-cli mmdc -i ejemplos/36-gantt.mmd -o 36-gantt.svg
 |---|---|
 | `generar-diagramas/` | La skill: `SKILL.md`, el motor y las reglas de cada norma |
 | `generar-diagramas.zip` | La misma skill, lista para subir a claude.ai |
-| `ejemplos/` | Código e imágenes de los 43 diagramas |
+| `ejemplos/` | Código e imágenes de los 43 diagramas, y el `.drawio` de los 35 del motor |

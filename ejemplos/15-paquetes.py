@@ -13,4 +13,4 @@ d.flecha("b", "a", "«import»", "dependencia")
 d.flecha("a", "d", "«import»", "dependencia")
 d.flecha("a", "c", "«import»", "dependencia")
 
-d.guardar("15-paquetes.svg")
+d.guardar("15-paquetes.svg", drawio=True)
