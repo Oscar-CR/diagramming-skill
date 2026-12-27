@@ -1,0 +1,33 @@
+from diagramas import *
+
+d = Diagrama("Flujo: Login por correo y contraseña", "ISO 5807", norma="flujo", celda=(230, 125))
+
+d.nodo("i", "terminador", 0, 0, "Inicio", "verde")
+d.nodo("c", "entrada_manual", 0, 1, "Capturar correo y contraseña")
+d.nodo("b", "proceso", 0, 2, "Buscar usuario por correo")
+d.nodo("o", "decision", 0, 3, "¿Credenciales correctas y cuenta activa?", "ambar")
+d.nodo("s", "proceso", 0, 4.2, "Crear sesión")
+d.nodo("p", "pantalla", 0, 5.1, "Mostrar bandeja de tareas")
+d.nodo("f", "terminador", 0, 6, "Fin: acceso", "verde")
+d.nodo("r", "proceso", 1.1, 3, "Registrar intento fallido")
+d.nodo("q", "decision", 2.2, 3, "¿Llegó a 5 intentos?", "ambar")
+d.nodo("m", "pantalla", 2.2, 1, "Mostrar error genérico")
+d.nodo("k", "proceso", 2.2, 4.2, "Bloquear cuenta")
+d.nodo("a", "pantalla", 2.2, 5.1, "Mostrar aviso de bloqueo")
+d.nodo("g", "terminador", 2.2, 6, "Fin: bloqueo", "rojo")
+
+d.flecha("i", "c")
+d.flecha("c", "b")
+d.flecha("b", "o")
+d.flecha("o", "s", "Sí")
+d.flecha("s", "p")
+d.flecha("p", "f")
+d.flecha("o", "r", "No")
+d.flecha("r", "q")
+d.flecha("q", "m", "No")
+d.flecha("m", "c")
+d.flecha("q", "k", "Sí")
+d.flecha("k", "a")
+d.flecha("a", "g")
+
+d.guardar("01-flujo.svg")
